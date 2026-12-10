@@ -28,6 +28,14 @@ fn reports_overflow_separately_from_invalid_text() {
 }
 
 #[test]
+fn csv_format_rejects_overflow() {
+    assert!(matches!(
+        format_csv_row("999999999999999999999999999999"),
+        Err(UptimeError::Overflow { .. })
+    ));
+}
+
+#[test]
 fn exposes_breakdown_for_library_users() {
     let value = Breakdown::from_seconds(90_061);
     assert_eq!(value.days, 1);
